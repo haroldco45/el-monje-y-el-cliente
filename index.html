@@ -1,1 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>El Monje y el Cliente</title>
+<meta name="description" content="Guía de servicio al cliente basada en la sabiduría del monje — Sérgio Almeida">
+<meta name="theme-color" content="#c9a84c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MonjeCliente">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f08;--bg2:#1a1a0e;--bg3:#242414;--gold:#c9a84c;--gold2:#e8c96a;--gold3:#8a6b2a;--white:#f0ead6;--muted:#8a8070;--card:#1e1e12;--radius:12px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--white);font-family:'Lato',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden}
+.app-header{position:sticky;top:0;z-index:100;background:var(--bg2);border-bottom:1px solid var(--gold3);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.header-left{display:flex;align-items:center;gap:10px}
+.lotus-icon{width:36px;height:36px;flex-shrink:0;animation:slowRotate 20s linear infinite}
+@keyframes slowRotate{to{transform:rotate(360deg)}}
+.app-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);line-height:1.2}
+.app-subtitle{font-size:.68rem;color:var(--muted);letter-spacing:.05em}
+.clock-box{text-align:right;flex-shrink:0}
+#clock-time{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold2);letter-spacing:.03em}
+#clock-date{font-size:.62rem;color:var(--muted);letter-spacing:.04em}
+.search-wrap{padding:14px 16px 10px;background:var(--bg2);border-bottom:1px solid #2a2a18}
+.search-inner{position:relative;max-width:600px;margin:0 auto}
+.search-inner input{width:100%;background:var(--bg3);border:1px solid var(--gold3);border-radius:30px;padding:9px 16px 9px 38px;color:var(--white);font-family:'Lato',sans-serif;font-size:.85rem;outline:none;transition:border-color .2s}
+.search-inner input::placeholder{color:var(--muted)}
+.search-inner input:focus{border-color:var(--gold)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem;pointer-events:none}
+.nav-tabs{display:flex;background:var(--bg2);border-bottom:1px solid #2a2a18;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:10px 18px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;flex-shrink:0}
+.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.main{padding:16px;max-width:680px;margin:0 auto}
+.home-banner{background:linear-gradient(135deg,var(--bg3) 0%,#1e1e10 100%);border:1px solid var(--gold3);border-radius:var(--radius);padding:24px 20px;text-align:center;margin-bottom:20px;position:relative;overflow:hidden}
+.home-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.08) 0%,transparent 70%)}
+.banner-mandala{font-size:3.5rem;display:block;margin-bottom:10px;animation:floatUD 4s ease-in-out infinite}
+@keyframes floatUD{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.home-banner h2{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);margin-bottom:6px}
+.home-banner p{font-size:.82rem;color:var(--muted);line-height:1.6}
+.author-tag{display:inline-block;margin-top:12px;font-size:.72rem;color:var(--gold3);border:1px solid var(--gold3);border-radius:20px;padding:3px 12px;letter-spacing:.08em;text-transform:uppercase}
+.daily-mantra{background:var(--card);border-left:3px solid var(--gold);border-radius:var(--radius);padding:16px 18px;margin-bottom:20px}
+.mantra-label{font-size:.65rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.mantra-text{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--white);line-height:1.6}
+.section-title{font-family:'Playfair Display',serif;font-size:.85rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;padding-left:4px}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.topic-card{background:var(--card);border:1px solid #2a2a18;border-radius:var(--radius);padding:14px 12px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.topic-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold3);transition:background .2s}
+.topic-card:hover,.topic-card:active{border-color:var(--gold3);transform:translateY(-1px)}
+.topic-card:hover::before{background:var(--gold)}
+.card-emoji{font-size:1.6rem;display:block;margin-bottom:6px}
+.card-title{font-size:.78rem;font-weight:700;color:var(--white);line-height:1.3}
+.card-page{font-size:.62rem;color:var(--muted);margin-top:4px}
+.detail-view{display:none}
+.detail-view.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.detail-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.back-btn{background:var(--bg3);border:1px solid var(--gold3);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold);font-size:1rem;flex-shrink:0;transition:all .2s}
+.back-btn:hover{background:var(--gold3)}
+.detail-emoji{font-size:2.5rem;display:block;text-align:center;margin-bottom:10px}
+.detail-card{background:var(--card);border:1px solid var(--gold3);border-radius:var(--radius);padding:24px 20px;margin-bottom:16px}
+.detail-card h2{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:6px}
+.detail-page{font-size:.72rem;color:var(--muted);margin-bottom:16px;letter-spacing:.05em}
+.detail-content{font-size:.88rem;line-height:1.8;color:#c8c0a8}
+.detail-content p{margin-bottom:12px}
+.detail-content strong{color:var(--gold2);font-weight:700}
+.mantra-block{background:var(--bg3);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px;margin:16px 0;font-family:'Playfair Display',serif;font-style:italic;font-size:.92rem;color:var(--gold2);line-height:1.6}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #2a2a18;cursor:pointer}
+.checklist-item:last-child{border-bottom:none}
+.check-box{width:20px;height:20px;border:2px solid var(--gold3);border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.checklist-item.checked .check-box{background:var(--gold);border-color:var(--gold)}
+.check-mark{font-size:.7rem;color:var(--bg);display:none}
+.checklist-item.checked .check-mark{display:block}
+.check-text{font-size:.83rem;color:#c8c0a8;line-height:1.5}
+.checklist-item.checked .check-text{color:var(--muted);text-decoration:line-through}
+.progress-bar-wrap{background:var(--bg3);border-radius:30px;height:8px;margin-bottom:6px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold));border-radius:30px;transition:width .4s ease}
+.progress-label{font-size:.72rem;color:var(--muted);text-align:right;margin-bottom:20px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--gold3);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.bnav-item{flex:1;padding:10px 4px;text-align:center;cursor:pointer;transition:color .2s}
+.bnav-icon{font-size:1.3rem;display:block}
+.bnav-label{font-size:.6rem;color:var(--muted);display:block;margin-top:2px;letter-spacing:.05em;text-transform:uppercase}
+.bnav-item.active .bnav-icon{filter:drop-shadow(0 0 4px var(--gold))}
+.bnav-item.active .bnav-label{color:var(--gold)}
+.main-wrap{padding-bottom:70px}
+.search-result-item{background:var(--card);border:1px solid #2a2a18;border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:border-color .2s}
+.search-result-item:hover{border-color:var(--gold3)}
+.sr-emoji{font-size:1.4rem}
+.sr-title{font-size:.85rem;font-weight:700;color:var(--white)}
+.sr-page{font-size:.68rem;color:var(--muted)}
+.no-results{text-align:center;padding:40px 20px;color:var(--muted);font-size:.85rem}
+.about-card{background:var(--card);border:1px solid var(--gold3);border-radius:var(--radius);padding:24px 20px;text-align:center}
+.about-card h2{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.2rem;margin-bottom:4px}
+.about-card p{font-size:.84rem;line-height:1.7;color:#c8c0a8;margin-bottom:10px}
+.stat-row{display:flex;justify-content:center;gap:24px;margin:20px 0;padding:16px 0;border-top:1px solid #2a2a18;border-bottom:1px solid #2a2a18}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);display:block}
+.stat-lbl{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hidden{display:none!important}
+.nav-btn{background:var(--bg3);border:1px solid var(--gold3);color:var(--gold);padding:10px;border-radius:var(--radius);cursor:pointer;font-size:.8rem;flex:1;font-family:'Lato',sans-serif}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="header-left">
+    <svg class="lotus-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="18" stroke="#c9a84c" stroke-width="1.5"/>
+      <path d="M20 8 C20 8 14 14 14 20 C14 26 20 30 20 30 C20 30 26 26 26 20 C26 14 20 8 20 8Z" stroke="#c9a84c" stroke-width="1" fill="none"/>
+      <path d="M8 20 C8 20 14 14 20 14 C26 14 32 20 32 20 C32 20 26 26 20 26 C14 26 8 20 8 20Z" stroke="#c9a84c" stroke-width="1" fill="none"/>
+      <circle cx="20" cy="20" r="3" fill="#c9a84c" opacity="0.6"/>
+    </svg>
+    <div>
+      <div class="app-title">El Monje y el Cliente</div>
+      <div class="app-subtitle">Sérgio Almeida · Guía Personal</div>
+    </div>
+  </div>
+  <div class="clock-box">
+    <div id="clock-time">--:--:--</div>
+    <div id="clock-date">Colombia</div>
+  </div>
+</header>
+<div class="search-wrap">
+  <div class="search-inner">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar principio..." autocomplete="off">
+  </div>
+</div>
+<div class="nav-tabs">
+  <div class="nav-tab active" data-tab="inicio">Inicio</div>
+  <div class="nav-tab" data-tab="principios">Principios</div>
+  <div class="nav-tab" data-tab="checklist">Checklist</div>
+  <div class="nav-tab" data-tab="acerca">Acerca</div>
+</div>
+<div class="main-wrap">
+  <div id="tab-inicio" class="main">
+    <div class="home-banner">
+      <span class="banner-mandala">🧘</span>
+      <h2>¿Cómo atendería un monje al cliente?</h2>
+      <p>Una guía de servicio con sabiduría, compasión y plena atención. 61 principios para transformar cada contacto con el cliente en una experiencia memorable.</p>
+      <span class="author-tag">Sérgio Almeida · Panamericana Editorial</span>
+    </div>
+    <div class="daily-mantra">
+      <div class="mantra-label">✦ Mantra del día</div>
+      <div class="mantra-text" id="daily-mantra-text"></div>
+    </div>
+    <div class="section-title">Principios esenciales</div>
+    <div class="cards-grid" id="home-cards"></div>
+    <div class="section-title">Tu progreso</div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="home-progress" style="width:0%"></div></div>
+    <div class="progress-label" id="home-progress-label">0 de 0 verificados</div>
+  </div>
+  <div id="tab-principios" class="main hidden">
+    <div id="principios-list">
+      <div class="section-title">Los 61 Principios del Monje</div>
+      <div class="cards-grid" id="all-cards"></div>
+    </div>
+    <div id="principio-detail" class="detail-view"></div>
+  </div>
+  <div id="tab-checklist" class="main hidden">
+    <div class="section-title">Lista de verificación diaria</div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="checklist-progress" style="width:0%"></div></div>
+    <div class="progress-label" id="checklist-label">0 verificados</div>
+    <div id="checklist-container"></div>
+  </div>
+  <div id="tab-acerca" class="main hidden">
+    <div class="about-card">
+      <div style="font-size:2.5rem;margin-bottom:12px;">🙏</div>
+      <h2>¿Cómo atendería un monje al cliente?</h2>
+      <div style="color:var(--muted);font-size:.8rem;margin-bottom:16px;">Sérgio Almeida · Panamericana Editorial · Serie Superconsejos</div>
+      <p>Este libro propone que la filosofía budista del monje — paciencia, compasión, plena atención, humildad — es el modelo perfecto para el servicio al cliente moderno.</p>
+      <p>Cada capítulo ofrece un principio práctico que cualquier persona que atiende clientes puede aplicar desde hoy.</p>
+      <div class="stat-row">
+        <div class="stat-box"><span class="stat-num">61</span><span class="stat-lbl">Principios</span></div>
+        <div class="stat-box"><span class="stat-num">143</span><span class="stat-lbl">Páginas</span></div>
+        <div class="stat-box"><span class="stat-num" id="stat-leidos">0</span><span class="stat-lbl">Revisados</span></div>
+      </div>
+      <p style="font-size:.78rem;color:var(--muted);">Aplicación personal de Harold Marín · Caucasia, Antioquia 🇨🇴</p>
+      <p style="font-size:.7rem;color:var(--gold3);margin-top:8px;">Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados</p>
+    </div>
+  </div>
+  <div id="tab-search" class="main hidden">
+    <div class="section-title">Resultados de búsqueda</div>
+    <div id="search-results"></div>
+  </div>
+</div>
+<nav class="bottom-nav">
+  <div class="bnav-item active" data-tab="inicio"><span class="bnav-icon">🏠</span><span class="bnav-label">Inicio</span></div>
+  <div class="bnav-item" data-tab="principios"><span class="bnav-icon">📖</span><span class="bnav-label">Principios</span></div>
+  <div class="bnav-item" data-tab="checklist"><span class="bnav-icon">✅</span><span class="bnav-label">Checklist</span></div>
+  <div class="bnav-item" data-tab="acerca"><span class="bnav-icon">ℹ️</span><span class="bnav-label">Acerca</span></div>
+</nav>
+<script>
+const TOPICS=[
+{id:1,page:11,emoji:'🌟',titulo:'Presentación',contenido:`<p>La primera impresión que das al cliente lo dice todo. El monje cuida su apariencia con dignidad y respeto, no por vanidad, sino porque su presencia es un mensaje de honor hacia quien lo visita.</p><p><strong>El servicio comienza antes de abrir la boca.</strong> Tu postura, tu expresión, tu limpieza y tu orden comunican si el cliente es bienvenido o si es una carga.</p><div class="mantra-block">"Cuida tu presentación como si cada cliente fuera el más importante de tu vida."</div>`,principios:['Cuida tu apariencia personal todos los días','Mantén tu espacio de trabajo ordenado y limpio','Sonríe antes de que el cliente llegue','Viste de forma apropiada al contexto profesional']},
+{id:2,page:13,emoji:'😊',titulo:'Con una sonrisa',contenido:`<p>La sonrisa es el idioma universal del servicio. El monje sonríe no por obligación, sino porque genuinamente se alegra de la presencia del otro.</p><p><strong>Una sonrisa auténtica crea un puente invisible</strong> entre tú y el cliente que ninguna técnica de ventas puede reemplazar. El cliente percibe si sonríes con el corazón o solo con los labios.</p><div class="mantra-block">"Sonríe y el mundo cambia. Sonríe primero y el cliente te seguirá."</div>`,principios:['Sonríe genuinamente, no mecánicamente','Saluda siempre primero','Mantén contacto visual amigable y cálido','Lleva buena energía aunque tengas un mal día']},
+{id:3,page:15,emoji:'🙏',titulo:'Con espíritu de servicio',contenido:`<p>El espíritu de servicio no es servilismo. Es la convicción profunda de que <strong>tu razón de existir en ese rol es hacer que el cliente tenga éxito</strong>.</p><p>El monje sirve porque su propósito es contribuir al bienestar ajeno. No sirve por miedo al jefe ni por el salario: sirve porque ama hacerlo. Esa diferencia se nota en cada interacción.</p><div class="mantra-block">"Quien sirve con espíritu no siente que trabaja. Siente que cumple su misión."</div>`,principios:['Atiende con genuina voluntad, no por obligación','Ve más allá de lo que te piden','Tu actitud de servicio es tu mejor herramienta','Sé proactivo, anticipa las necesidades del cliente']},
+{id:4,page:17,emoji:'💡',titulo:'Con verdadero interés',contenido:`<p>El monje escucha al peregrino con toda su atención. No piensa en el siguiente visitante mientras atiende al actual. <strong>Le importa genuinamente lo que el otro necesita.</strong></p><p>El interés fingido es detectado inmediatamente. Hacer preguntas, recordar detalles, hacer seguimiento: estos son los signos del interés verdadero.</p><div class="mantra-block">"El cliente no busca productos. Busca alguien que le entienda."</div>`,principios:['Recuerda el nombre del cliente siempre','Haz preguntas relevantes sobre sus necesidades','Toma nota de detalles importantes del cliente','Haz seguimiento después de cada venta']},
+{id:5,page:19,emoji:'⚖️',titulo:'Sin discriminar',contenido:`<p>Para el monje, todos los seres humanos merecen el mismo nivel de compasión y atención. El color de la piel, la ropa, el dinero o la región de donde viene no cambian el valor de la persona.</p><p><strong>El cliente que parece menos importante puede ser tu mayor oportunidad.</strong></p><div class="mantra-block">"Trata al cliente humilde como si fuera el más rico. Quizás mañana lo sea."</div>`,principios:['Atiende igual al cliente pequeño y al grande','No juzgues por la apariencia nunca','Elimina prejuicios de tu mente','Cada cliente merece tu mejor esfuerzo']},
+{id:6,page:21,emoji:'👂',titulo:'Escuche atentamente',contenido:`<p>El arte de escuchar es quizás el más poderoso y el menos practicado. El monje no solo oye palabras: <strong>escucha con los ojos, con el cuerpo y con el corazón</strong>.</p><p>La mayoría de los conflictos con clientes nacen porque alguien no fue escuchado. Escuchar activamente es una muestra de respeto absoluto.</p><div class="mantra-block">"Quien escucha bien, vende bien. Quien escucha mejor, fideliza para siempre."</div>`,principios:['No interrumpas al cliente mientras habla','Confirma lo que entendiste antes de responder','Pon el teléfono en silencio mientras atiendes','Haz contacto visual mientras escuchas']},
+{id:7,page:23,emoji:'🎯',titulo:'Con plena atención',contenido:`<p>El concepto budista de "mindfulness" aplicado al servicio: <strong>estar 100% presente en este momento, con este cliente, en esta conversación</strong>.</p><p>No pensar en el reporte pendiente. No preocuparte por el pedido anterior. Solo aquí y ahora, con quien está frente a ti.</p><div class="mantra-block">"El momento presente con el cliente es todo lo que existe. Dáselo completo."</div>`,principios:['Elimina distracciones durante la atención','Un cliente a la vez, siempre','Respira antes de atender si estás estresado','Pon toda tu energía en esta interacción']},
+{id:8,page:25,emoji:'💎',titulo:'Con sinceridad',contenido:`<p>La honestidad del monje es su mayor tesoro. Prefiere decir una verdad incómoda a ofrecer una mentira cómoda. <strong>El cliente que recibe la verdad siempre regresa. El que recibe engaños, nunca.</strong></p><p>Si el producto no es lo que necesita, dilo. Si el pedido llegará tarde, avisa. Si cometiste un error, reconócelo.</p><div class="mantra-block">"La honestidad no cuesta ventas. La deshonestidad sí las cobra, con intereses."</div>`,principios:['Di la verdad siempre, aunque incomode','No prometas lo que no puedes cumplir','Avisa con anticipación de cualquier problema','La transparencia es tu mejor garantía']},
+{id:9,page:27,emoji:'🔓',titulo:'Flexibilice las normas',contenido:`<p>Las normas existen para servir al cliente, no al contrario. El monje sabe cuándo la regla debe adaptarse a la realidad humana. <strong>Ser flexible no es desobedecer: es aplicar sabiduría.</strong></p><p>El "no puedo hacerlo porque así dice el manual" es la frase que más clientes pierde.</p><div class="mantra-block">"Cuando la norma mata el servicio, la norma está mal aplicada."</div>`,principios:['Busca siempre una solución alternativa','Usa el sentido común sobre el protocolo rígido','Empodera a tu equipo para tomar decisiones','Pregúntate: ¿qué haría aquí el mejor gerente?']},
+{id:10,page:29,emoji:'🏔️',titulo:'Supere los obstáculos',contenido:`<p>El monje no ve obstáculos como problemas: los ve como oportunidades de mostrar lo que vale. <strong>Cada queja, cada dificultad es tu momento de brillar.</strong></p><p>Cuando algo sale mal, el cliente está observando cómo reaccionas. Tu respuesta ante el problema es lo que recordará.</p><div class="mantra-block">"El problema del cliente es tu oportunidad de oro. Trátala como tal."</div>`,principios:['Reacciona con calma ante los problemas','Busca soluciones, no culpables','Actúa rápido ante una queja','Convierte el error en fidelización']},
+{id:11,page:31,emoji:'🕊️',titulo:'No reaccione de manera grosera',contenido:`<p>El monje mantiene la ecuanimidad incluso ante la provocación. <strong>Responder a la grosería con grosería es perder dos veces.</strong></p><p>Un cliente agresivo suele ser un cliente asustado o decepcionado. Tu calma puede transformar esa energía negativa en una solución.</p><div class="mantra-block">"El que guarda la calma en la tormenta es el verdadero profesional."</div>`,principios:['Respira antes de responder al cliente agresivo','Habla en voz baja cuando el otro sube el tono','Recuerda: el cliente ataca el problema, no a ti','Busca un lugar privado para resolver el conflicto']},
+{id:12,page:33,emoji:'❄️',titulo:'Enfríe los ánimos',contenido:`<p>El monje usa palabras de agua en momentos de fuego. <strong>Reconocer el malestar del cliente es el primer paso para desactivarlo.</strong></p><p>Frases como "entiendo perfectamente su molestia" son más poderosas que cualquier argumento lógico.</p><div class="mantra-block">"Primero calma el corazón. Después resuelve el problema."</div>`,principios:['"Entiendo cómo se siente" — dilo con sinceridad','Valida la queja antes de defenderte','Ofrece un café, un asiento, un momento de pausa','Habla lento y con voz calmada siempre']},
+{id:13,page:35,emoji:'🌺',titulo:'Con sensibilidad',contenido:`<p>La sensibilidad es la capacidad de leer lo que el cliente siente más allá de lo que dice. <strong>No todos los clientes necesitan lo mismo en el mismo momento.</strong></p><p>A veces el cliente necesita una solución. A veces necesita ser escuchado. A veces necesita espacio.</p><div class="mantra-block">"Siente lo que el cliente siente. Solo así podrás servirle de verdad."</div>`,principios:['Lee el lenguaje corporal del cliente','Adapta tu ritmo al estado emocional del cliente','No seas intrusivo cuando el cliente está pensando','Muestra empatía con palabras y gestos']},
+{id:14,page:37,emoji:'🌿',titulo:'Con humildad',contenido:`<p>La humildad del monje no es debilidad: es la fortaleza de quien no necesita tener siempre la razón. <strong>Admitir que no sabe algo, que cometió un error: eso requiere coraje.</strong></p><p>El vendedor arrogante pierde clientes. El vendedor humilde los conserva y los multiplica.</p><div class="mantra-block">"El que se inclina ante el cliente, el cliente lo levanta."</div>`,principios:['Admite cuando no sabes la respuesta','Pide disculpas cuando te equivocas','Nunca humilles al cliente aunque tenga la culpa','Aprende de cada interacción']},
+{id:15,page:39,emoji:'🦊',titulo:'Un cliente oportunista',contenido:`<p>No todos los clientes actúan de buena fe. El monje aprende a identificar al cliente que busca sacar ventaja y <strong>lo atiende con límites claros pero sin perder la dignidad</strong>.</p><p>Ser servicial no significa dejarse manipular. Puedes decir "no" con amabilidad.</p><div class="mantra-block">"Sirve con generosidad, pero protege la integridad del servicio."</div>`,principios:['Conoce tus políticas y aplícalas con firmeza','Di no con amabilidad cuando sea necesario','No dejes que el abuso se convierta en norma','Documenta situaciones repetitivas problemáticas']},
+{id:16,page:41,emoji:'😤',titulo:'Sin rabia',contenido:`<p>La rabia es el enemigo del servicio. <strong>Lo que sientes internamente, el cliente lo percibe externamente.</strong></p><p>Técnicas de regulación emocional: respiración, pausa breve, cambio de perspectiva. No puedes controlar lo que el cliente hace, pero sí cómo reaccionas tú.</p><div class="mantra-block">"Quien controla sus emociones, controla el servicio."</div>`,principios:['Practica respiración antes de atender','Si estás muy irritado, toma un minuto','No te lleves las tensiones del trabajo al trato','El cliente no tiene la culpa de tu mal día']},
+{id:17,page:43,emoji:'🔍',titulo:'Con discernimiento',contenido:`<p>El discernimiento es la capacidad de distinguir lo esencial de lo accesorio, lo que el cliente dice de lo que realmente necesita. <strong>No siempre el cliente tiene razón en lo que pide, pero siempre tiene razón en lo que siente.</strong></p><div class="mantra-block">"Escucha lo que dicen, entiende lo que necesitan."</div>`,principios:['Pregunta para clarificar antes de actuar','Distingue entre queja real y desahogo emocional','Ofrece lo que el cliente necesita, no solo lo que pide','Usa tu criterio profesional con confianza']},
+{id:18,page:45,emoji:'🎁',titulo:'Genere beneficios',contenido:`<p>El monje no solo resuelve el problema presentado: <strong>entrega más de lo esperado</strong>. Esa diferencia entre lo prometido y lo entregado es la magia del servicio extraordinario.</p><div class="mantra-block">"Quien da más de lo prometido, nunca pierde clientes."</div>`,principios:['Busca siempre entregar un poco más de lo esperado','Comparte información útil que el cliente no pidió','Anticipa necesidades futuras del cliente','Hazlo sentir privilegiado, no solo atendido']},
+{id:19,page:47,emoji:'❤️',titulo:'Con amor',contenido:`<p>El amor al que se refiere el libro es la dedicación profunda, el cuidado genuino. <strong>Cuando amas lo que haces y a quien sirves, se nota en cada detalle.</strong></p><div class="mantra-block">"Ama tu trabajo, ama al cliente. Lo demás viene solo."</div>`,principios:['Encuentra el propósito profundo en tu trabajo','Trata a cada cliente como te gustaría ser tratado','Cuida los detalles porque te importan, no por protocolo','El servicio con amor crea lealtad para toda la vida']},
+{id:20,page:49,emoji:'💛',titulo:'Con bondad',contenido:`<p>La bondad es el lubricante de las relaciones comerciales. <strong>No cuesta nada ser bueno, pero su retorno es incalculable.</strong></p><p>La bondad se expresa en pequeños actos: recordar el nombre, preguntar por la familia, dar las gracias con sinceridad.</p><div class="mantra-block">"Un acto de bondad nunca se olvida. Una grosería tampoco."</div>`,principios:['Agradece siempre que el cliente te elija','Recuerda detalles personales del cliente','Sorprende con gestos amables inesperados','Sé cortés incluso cuando el cliente es difícil']},
+{id:21,page:51,emoji:'🤝',titulo:'Con autoconfianza',contenido:`<p>El monje actúa con seguridad porque conoce su propósito y sus valores. <strong>La autoconfianza transmite competencia y genera confianza en el cliente.</strong></p><div class="mantra-block">"Confía en ti y el cliente confiará en ti."</div>`,principios:['Conoce tu producto/servicio profundamente','Habla con voz firme y clara','Mantén postura erguida durante la atención','Prepárate antes de cada visita o llamada importante']},
+{id:22,page:53,emoji:'🛡️',titulo:'Siempre reservado',contenido:`<p>El monje guarda los secretos del monasterio. En el servicio: <strong>discreción absoluta sobre la información del cliente</strong>.</p><p>Lo que el cliente te comparte es un acto de confianza, no un chisme.</p><div class="mantra-block">"Lo que el cliente comparte contigo es sagrado. Trátalo así."</div>`,principios:['Nunca comentes negocios de un cliente con otro','Protege los datos personales del cliente','No hagas comentarios sobre otros clientes','La discreción es parte del servicio profesional']},
+{id:23,page:55,emoji:'🔥',titulo:'Con ánimo',contenido:`<p>La energía y el entusiasmo son contagiosos. <strong>El ánimo no es un estado de ánimo: es una decisión</strong>.</p><p>Puedes decidir entrar al trabajo con energía positiva aunque no te sientas bien. Esa decisión transforma tu día y el de tus clientes.</p><div class="mantra-block">"El entusiasmo es el carburante del servicio extraordinario."</div>`,principios:['Empieza el día con actitud deliberadamente positiva','Mueve el cuerpo, la energía física activa la mental','Celebra los logros pequeños del día','Evita el negativismo en el equipo']},
+{id:24,page:57,emoji:'😰',titulo:'Un cliente difícil',contenido:`<p>El cliente difícil es tu mejor maestro. <strong>Aprender a manejar clientes difíciles es el grado máximo del servicio.</strong></p><p>Técnicas: escuchar sin interrumpir, repetir lo que dijo para validarlo, buscar el interés real detrás de la queja.</p><div class="mantra-block">"El cliente más difícil, bien atendido, se convierte en el más leal."</div>`,principios:['No te lo tomes personal','Deja que el cliente se exprese completamente','Busca el interés real detrás de la queja','Propón soluciones, no excusas']},
+{id:25,page:59,emoji:'🚫',titulo:'Jamás discuta',contenido:`<p>El monje sabe que <strong>ganar una discusión con el cliente es perder al cliente</strong>. Aunque tengas razón, si el cliente se va ofendido, perdiste.</p><p>Redirige la energía del conflicto hacia la búsqueda de soluciones.</p><div class="mantra-block">"Nunca ganas discutiendo con el cliente. Siempre ganas resolviéndole."</div>`,principios:['Evita la palabra "pero" — usa "y además..."','No discutas, redirige hacia la solución','Busca el punto de acuerdo, no el de conflicto','Pregunta: ¿qué necesitaría para estar satisfecho?']},
+{id:26,page:61,emoji:'⚖️',titulo:'Respete los derechos',contenido:`<p>El cliente tiene derechos legales y morales. Conocerlos y respetarlos es una muestra de <strong>profesionalismo y cultura empresarial</strong>.</p><p>En Colombia: derecho a información veraz, a garantías, a recibir lo prometido, a quejarse sin represalias.</p><div class="mantra-block">"El cliente que conoce sus derechos y tú los respetas, te tendrá respeto eterno."</div>`,principios:['Conoce la Ley 1480 (Estatuto del Consumidor)','Honra siempre la garantía y lo prometido','Facilita, no obstruyas el proceso de queja','Trata el derecho del cliente como tu deber']},
+{id:27,page:63,emoji:'🔇',titulo:'No imponga su punto de vista',contenido:`<p>El monje no convierte cada conversación en una cruzada para tener razón. <strong>Imponer tu criterio al cliente es una forma sutil de faltarle el respeto.</strong></p><p>La decisión final es del cliente. Respétala aunque no estés de acuerdo.</p><div class="mantra-block">"Tu opinión es tu guía. La decisión del cliente, su derecho."</div>`,principios:['Ofrece opciones, no imposiciones','Respeta la decisión del cliente aunque no sea la óptima','Presenta tu punto de vista una sola vez, con respeto','Aprende a soltar cuando el cliente ha decidido']},
+{id:28,page:65,emoji:'💬',titulo:'Sin vicios verbales',contenido:`<p>Los vicios verbales restan credibilidad y profesionalismo. <strong>El monje cuida cada palabra porque sabe que las palabras crean realidades.</strong></p><p>"Eeeh...", "o sea", "¿cachas?", "no hay nada que hacer": estas frases destruyen la confianza.</p><div class="mantra-block">"Cada palabra que usas construye o destruye la relación con el cliente."</div>`,principios:['Elimina muletillas de tu vocabulario','Habla claro y directo, sin tecnicismos innecesarios','Cuida el tono de voz y la velocidad','Practica tus presentaciones para pulir el lenguaje']},
+{id:29,page:67,emoji:'🧭',titulo:'Oriente al cliente',contenido:`<p>El monje es una guía para el peregrino. En el negocio: <strong>acompañar al cliente en su decisión de compra con orientación genuina</strong>, no solo con argumentos de venta.</p><div class="mantra-block">"Quien orienta bien, no vende una vez. Vende toda la vida."</div>`,principios:['Entiende el objetivo del cliente antes de recomendar','Orienta con honestidad, no con interés propio','Si no tienes lo que necesita, ayúdalo a encontrarlo','Sé su consultor, no solo su vendedor']},
+{id:30,page:69,emoji:'✨',titulo:'Cree una impresión positiva',contenido:`<p>La gente recuerda cómo la hiciste sentir, no lo que dijiste. <strong>La primera impresión abre la puerta. La última determina si regresa.</strong></p><div class="mantra-block">"Haz que cada cliente se vaya sintiendo mejor que cuando llegó."</div>`,principios:['Cuida el primer y el último momento de la atención','Asegúrate de que el cliente se vaya con la solución','Despide con el mismo entusiasmo con que recibiste','Genera un momento memorable en cada visita']},
+{id:31,page:71,emoji:'🚶',titulo:'No se deje llevar por la rutina',contenido:`<p>La rutina es el enemigo de la excelencia. <strong>Cada cliente merece un servicio fresco, no uno enlatado.</strong></p><p>Pregúntate: ¿qué puedo mejorar hoy que ayer hacía en piloto automático?</p><div class="mantra-block">"El que se deja llevar por la rutina, deja de ver al cliente. Solo ve su puesto."</div>`,principios:['Cuestiona periódicamente tus procesos habituales','Busca mejoras pequeñas y constantes','Trata cada cliente como si fuera el primero','Comparte aprendizajes con tu equipo']},
+{id:32,page:73,emoji:'🧠',titulo:'Con pensamientos positivos',contenido:`<p>Lo que piensas sobre el cliente se manifiesta en cómo lo tratas. <strong>El monje cultiva pensamientos de compasión antes de cada encuentro.</strong></p><div class="mantra-block">"Piensa bien del cliente y el cliente te dará razones para pensar bien de él."</div>`,principios:['Empieza el día con una afirmación positiva','Asume buena intención del cliente hasta que se demuestre lo contrario','Visualiza el resultado exitoso antes de una reunión difícil','Cultiva gratitud por tus clientes']},
+{id:33,page:75,emoji:'💪',titulo:'Sin miedo',contenido:`<p>El miedo al rechazo, al "no", al cliente difícil paraliza el servicio. <strong>El miedo bien entendido no paraliza: alerta.</strong></p><p>Sal a buscar al cliente. Haz la llamada difícil. El servicio valiente crea resultados valientes.</p><div class="mantra-block">"Actúa con valentía. El cliente que dice no hoy, puede decir sí mañana."</div>`,principios:['Haz la llamada difícil que has estado evitando','Acepta el rechazo como información, no como fracaso','La valentía en el servicio genera respeto','Aprende de cada "no" para mejorar el próximo "sí"']},
+{id:34,page:79,emoji:'☀️',titulo:'Vea el lado positivo',contenido:`<p>Ante cualquier situación adversa, el monje busca la lección, la oportunidad. <strong>Un cliente que se queja te está dando información valiosa.</strong></p><div class="mantra-block">"En cada problema hay una oportunidad. Entrena el ojo para verla."</div>`,principios:['Ante un problema, pregunta: ¿qué oportunidad hay aquí?','Celebra los pequeños avances del día','Comparte las historias positivas con tu equipo','Reencuadra las quejas como retroalimentación valiosa']},
+{id:35,page:81,emoji:'☮️',titulo:'Con tranquilidad',contenido:`<p>En momentos de caos, crisis o presión, <strong>la persona más tranquila de la sala tiene el mayor poder</strong>.</p><p>El cliente en crisis necesita que tú estés sereno. Tu calma es el ancla que lo ayuda a calmarse.</p><div class="mantra-block">"La calma es contagiosa. Contagia la tuya al cliente."</div>`,principios:['Practica respiración profunda en momentos de tensión','Habla despacio cuando la situación se acelera','Tu calma transmite competencia y control','Haz pausas breves para recuperar el centro']},
+{id:36,page:83,emoji:'🚫🧢',titulo:'Sin engaños',contenido:`<p>El engaño es la traición más grave al cliente. Una vez que descubre que lo engañaste, <strong>no solo pierdes ese cliente: pierdes todos los que él le contará</strong>.</p><div class="mantra-block">"El negocio dura lo que dura la mentira."</div>`,principios:['Jamás exageres las características del producto','Informa los defectos cuando son relevantes','Cumple exactamente lo que prometes','Tu reputación se construye con años y se destruye en segundos']},
+{id:37,page:85,emoji:'🎀',titulo:'Ofrezca siempre beneficios reales',contenido:`<p>No vendas características: vende beneficios. No es "este producto tiene X": es "con este producto usted logra Y". <strong>El monje traduce todo a beneficio real para quien lo escucha.</strong></p><div class="mantra-block">"El cliente no compra el producto. Compra lo que el producto le hace ganar."</div>`,principios:['Habla en lenguaje de beneficios, no de características','Personaliza los beneficios según cada cliente','Pregunta qué problema quiere resolver','Demuestra el beneficio en lugar de solo describirlo']},
+{id:38,page:87,emoji:'🌊',titulo:'Alivie el sufrimiento',contenido:`<p>El cliente siempre llega con una preocupación, una necesidad, un problema. <strong>Tu trabajo es aliviar eso.</strong></p><p>No solo resuelves pedidos o generas facturas: alivias presiones, reduces incertidumbre, haces la vida más fácil.</p><div class="mantra-block">"Cada cliente llega con una carga. Tu trabajo es ayudarle a aliviarla."</div>`,principios:['Identifica la preocupación real detrás del pedido','Haz el proceso fácil y sin fricciones','Reduce el tiempo de espera o dolor del proceso','Sé el punto de alivio, no de más estrés']},
+{id:39,page:89,emoji:'😄',titulo:'Busque la felicidad',contenido:`<p>El objetivo final del servicio es hacer feliz al cliente. No satisfecho: <strong>feliz</strong>. La satisfacción cumple expectativas; la felicidad las supera.</p><div class="mantra-block">"Un cliente feliz es el negocio más rentable que existe."</div>`,principios:['Busca el momento de delight en cada atención','Sorprende con algo pequeño pero memorable','Celebra las buenas noticias del cliente','Pregunta: ¿en qué más puedo ayudarle?']},
+{id:40,page:91,emoji:'🤗',titulo:'Ofrezca algo más',contenido:`<p>El monje siempre entrega un poco más de lo esperado. <strong>Ese exceso de generosidad es lo que el cliente recordará y contará.</strong></p><div class="mantra-block">"Da siempre un poco más. Es poco para ti, es todo para el cliente."</div>`,principios:['Busca el "plus" que puedes dar en cada interacción','Comparte información útil adicional sin que la pidan','Entrega antes del plazo prometido cuando sea posible','Agrega valor sin que te lo soliciten']},
+{id:41,page:93,emoji:'🌐',titulo:'Procure relacionarse',contenido:`<p>El monje no vive aislado: construye comunidad. <strong>Las ventas nacen de las relaciones, no al revés.</strong></p><p>Cultiva la relación con el cliente más allá de la transacción.</p><div class="mantra-block">"Primero construye la relación. La venta llega sola."</div>`,principios:['Llama al cliente sin querer venderle algo','Envía información útil que no sea propaganda','Recuerda fechas importantes del cliente','Construye redes de contactos con intención genuina']},
+{id:42,page:95,emoji:'⚡',titulo:'Resuelva de inmediato',contenido:`<p><strong>Mañana es demasiado tarde para una queja de hoy.</strong></p><p>Si no puedes resolver de inmediato, comprométete con un tiempo específico y cúmplelo. La promesa de tiempo es tan importante como la solución.</p><div class="mantra-block">"La rapidez en el servicio dice: el cliente importa."</div>`,principios:['Responde quejas en menos de 24 horas','Da un tiempo de respuesta claro si no puedes resolver ya','Nunca dejes una queja sin acuse de recibo','La velocidad es parte de la calidad del servicio']},
+{id:43,page:97,emoji:'🎭',titulo:'Con una actitud adecuada',contenido:`<p>La actitud adecuada cambia según el momento y el cliente. <strong>La actitud adecuada es la que el momento requiere.</strong></p><div class="mantra-block">"Lee el momento. Adapta la actitud. Conecta con el cliente."</div>`,principios:['Lee el estado emocional del cliente antes de actuar','Adapta tu estilo de comunicación a cada persona','Sé más formal o informal según el contexto','La flexibilidad actitudinal es inteligencia emocional']},
+{id:44,page:99,emoji:'🏆',titulo:'Bien capacitado',contenido:`<p>Un servidor sin conocimiento es como un médico sin medicina. <strong>La capacitación constante es una obligación moral con el cliente.</strong></p><div class="mantra-block">"El conocimiento es el mejor servicio que puedes ofrecer."</div>`,principios:['Estudia el catálogo de productos profundamente','Mantente actualizado sobre el mercado','Lee sobre técnicas de servicio y ventas regularmente','Comparte conocimiento con tu equipo']},
+{id:45,page:101,emoji:'🧪',titulo:'Aplique el conocimiento',contenido:`<p>El conocimiento sin aplicación es ornamento. <strong>La diferencia entre saber y hacer es donde vive la excelencia.</strong></p><div class="mantra-block">"El conocimiento en la cabeza no sirve. En acción, transforma."</div>`,principios:['Practica lo aprendido en cada interacción','Reflexiona al final del día sobre lo aplicado','Identifica una técnica por semana para implementar','Evalúa tus resultados y ajusta']},
+{id:46,page:103,emoji:'💗',titulo:'Prefiera el corazón',contenido:`<p>Las decisiones del cliente son emocionales, justificadas después con la razón. <strong>Toca el corazón antes de hablarle a la mente.</strong></p><div class="mantra-block">"Primero conecta con el corazón. Después convence a la mente."</div>`,principios:['Usa historias y ejemplos en tu presentación','Empieza con empatía antes de argumentos','Identifica qué emoción motiva la compra del cliente','Sé humano, no solo técnico']},
+{id:47,page:105,emoji:'🗝️',titulo:'Tenga la mente abierta',contenido:`<p><strong>La mente cerrada es el mayor obstáculo para el servicio excelente.</strong></p><p>Escucha las ideas del cliente aunque sean distintas a las tuyas. Considera las críticas como regalos.</p><div class="mantra-block">"La mente del principiante siempre tiene posibilidades. La del experto, pocas."</div>`,principios:['Acepta el feedback del cliente con gratitud','Experimenta con nuevas formas de atender','No digas "siempre lo hemos hecho así"','La innovación en el servicio nace de la mente abierta']},
+{id:48,page:107,emoji:'🙋',titulo:'Admita sus errores',contenido:`<p>El error reconocido cierra la herida; el error negado la infecta. <strong>Admitir el error no te hace débil: te hace confiable.</strong></p><p>La disculpa sincera puede convertir al cliente más insatisfecho en el más leal.</p><div class="mantra-block">"Me equivoqué. Lo corrijo. Aprendo. Eso es todo."</div>`,principios:['Di "me equivoqué" sin excusas ni justificaciones','Corrige el error lo antes posible','Ofrece algo adicional como gesto de buena voluntad','Aprende del error para no repetirlo']},
+{id:49,page:109,emoji:'🗣️',titulo:'Diga la verdad',contenido:`<p>La verdad, siempre la verdad. Incluso cuando incomoda. <strong>La verdad oportuna evita problemas mayores.</strong></p><div class="mantra-block">"Prefiero un cliente molesto por la verdad que uno traicionado por la mentira."</div>`,principios:['Da información verídica sobre tiempos y condiciones','Avisa proactivamente cuando algo cambia','No embelleces la realidad para evitar conflicto','La verdad oportuna construye confianza duradera']},
+{id:50,page:111,emoji:'🌱',titulo:'Practique el bien-pen-kyi-sem',contenido:`<p>Término tibetano que significa "la mente de la bondad amorosa". <strong>Cuando sirves desde este lugar, el servicio se convierte en arte.</strong></p><p>Antes de cada interacción, desea sinceramente que el cliente esté bien, que su negocio prospere, que su familia esté sana.</p><div class="mantra-block">"Que este cliente esté bien. Que su negocio prospere. Así lo sirvo."</div>`,principios:['Antes de cada atención, desea genuinamente el bien del cliente','Sirve sin esperar reconocimiento inmediato','Celebra el éxito del cliente como si fuera el tuyo','La bondad amorosa es la más alta forma de servicio']},
+{id:51,page:113,emoji:'🙏',titulo:'Con gratitud',contenido:`<p>La gratitud hacia el cliente no es formalidad: es el reconocimiento de que <strong>el cliente es la razón de existir del negocio</strong>.</p><div class="mantra-block">"El cliente que elige comprarte te está haciendo un regalo. Agradécelo de verdad."</div>`,principios:['Agradece genuinamente al final de cada atención','Expresa gratitud por las quejas también — son información','Celebra la lealtad del cliente con gestos concretos','Nunca des al cliente por garantizado']},
+{id:52,page:115,emoji:'👥',titulo:'Valore el trabajo en equipo',contenido:`<p>El servicio extraordinario nunca es obra de una sola persona. <strong>El cliente experimenta todo el equipo, no solo al vendedor.</strong></p><div class="mantra-block">"Un equipo unido sirve mejor que diez estrellas solitarias."</div>`,principios:['Reconoce el trabajo de tus compañeros','Comparte información útil con el equipo','No culpes al compañero ante el cliente nunca','Celebra los logros colectivos del equipo']},
+{id:53,page:117,emoji:'💆',titulo:'Bien preparado física y mentalmente',contenido:`<p><strong>No puedes dar lo mejor cuando no estás bien.</strong> El cuidado personal no es egoísmo: es condición para el servicio sostenible.</p><p>Duerme bien, come bien, haz ejercicio, gestiona el estrés. Un servidor agotado da un servicio agotado.</p><div class="mantra-block">"Para servir bien, primero sírvete a ti mismo. Cuídate."</div>`,principios:['Duerme suficiente las noches de trabajo','Come bien antes de las jornadas intensas','Haz ejercicio regular para gestionar el estrés','Toma descansos cortos durante el día']},
+{id:54,page:119,emoji:'🎯',titulo:'Con ética',contenido:`<p>La ética es el código de honor del monje. <strong>Sin ética, el negocio es un castillo de arena.</strong></p><p>Actuar con ética con el cliente, con el competidor, con el proveedor, con el equipo.</p><div class="mantra-block">"Actúa siempre como si el cliente pudiera ver todo lo que haces. Porque lo percibe."</div>`,principios:['Nunca hagas algo que no puedas decir en voz alta','Trata al competidor con respeto','Sé justo con el cliente aunque no te lo pida','Tu reputación ética vale más que cualquier venta']},
+{id:55,page:121,emoji:'🌟',titulo:'Despierte la fuerza del cliente',contenido:`<p>El monje cree en el potencial del otro. En el servicio: <strong>empoderar al cliente, hacerlo sentir capaz, ayudarle a crecer</strong>.</p><div class="mantra-block">"El cliente más fuerte es el cliente más leal."</div>`,principios:['Comparte conocimiento que fortalezca al cliente','Ayúdale a tomar mejores decisiones','No generes dependencia artificial','Celebra el crecimiento y éxito del cliente']},
+{id:56,page:123,emoji:'📢',titulo:'Haga una publicidad sensata',contenido:`<p>La promesa que no se cumple es la peor publicidad. <strong>Vende lo que tienes, no lo que quisieras tener.</strong></p><div class="mantra-block">"Promete menos. Entrega más. Sorprende siempre."</div>`,principios:['Ajusta las promesas a la capacidad real de entrega','Enfoca el mensaje en beneficios verificables','No exageres para cerrar la venta','La boca a boca del cliente satisfecho es la mejor publicidad']},
+{id:57,page:125,emoji:'🔨',titulo:'Actúe con empeño',contenido:`<p><strong>El empeño es la diferencia entre el promedio y la excelencia.</strong> El monje da el 100% en cada acto, sin importar si alguien lo está viendo o no.</p><div class="mantra-block">"Haz cada cosa como si fuera la más importante que has hecho."</div>`,principios:['Haz cada tarea con la misma intensidad','No bajes la guardia con clientes "pequeños"','El empeño visible genera confianza','Sé constante, no solo brillante en los momentos grandes']},
+{id:58,page:127,emoji:'🚀',titulo:'Motívese',contenido:`<p>La motivación externa dura poco. <strong>La motivación intrínseca es la única que sostiene el servicio excelente a largo plazo.</strong></p><p>¿Por qué haces lo que haces? Conéctate con esa respuesta cada mañana.</p><div class="mantra-block">"Encuentra por qué haces lo que haces. Ese porqué te sostendrá en los días difíciles."</div>`,principios:['Identifica tu propósito personal en el trabajo','Celebra tus logros, por pequeños que sean','Busca inspiración en modelos de servicio excepcional','Rodéate de personas con actitud positiva']},
+{id:59,page:129,emoji:'💼',titulo:'Haga lo mejor por el cliente',contenido:`<p>Siempre, en cada decisión, la pregunta rectora es: <strong>¿esto es lo mejor que puedo hacer por este cliente?</strong></p><div class="mantra-block">"Antes de actuar, pregunta: ¿es esto lo mejor que puedo hacer por este cliente?"</div>`,principios:['Usa esta pregunta como filtro en cada decisión','No te conformes con suficiente cuando puedes dar excelente','El estándar es lo mejor, no lo aceptable','Actúa como si el cliente fuera tu ser querido']},
+{id:60,page:131,emoji:'🕊️',titulo:'Con espiritualidad',contenido:`<p>La espiritualidad en el servicio no es religión: es la convicción de que <strong>el acto de servir a otro ser humano es un acto sagrado</strong>.</p><div class="mantra-block">"Servir es un acto sagrado. Trátalo como tal."</div>`,principios:['Antes de cada jornada, encuentra tu centro interior','Sirve con la consciencia de que contribuyes al bienestar ajeno','Practica la gratitud como ritual diario','El servicio desde la paz interior es irresistible']},
+{id:61,page:133,emoji:'🫂',titulo:'Con afecto',contenido:`<p>El afecto genuino hacia el cliente es el punto culminante del libro. <strong>El cliente que se siente querido nunca se va.</strong></p><div class="mantra-block">"Que el cliente sienta que le importas. Porque de hecho, le importas."</div>`,principios:['Muestra interés real por la vida del cliente','El afecto se expresa en pequeños detalles diarios','Sé cálido sin ser invasivo','El cliente que se siente querido nunca se va']}
+];
 
+const MANTRAS=['"El verdadero servicio nace del corazón, no del protocolo."','"Sonríe y el mundo cambia. Sonríe primero y el cliente te seguirá."','"El que se inclina ante el cliente, el cliente lo levanta."','"Primero calma el corazón. Después resuelve el problema."','"Cada cliente llega con una carga. Tu trabajo es ayudarle a aliviarla."','"El conocimiento es el mejor servicio que puedes ofrecer."','"Que este cliente esté bien. Que su negocio prospere. Así lo sirvo."','"El cliente no compra el producto. Compra lo que el producto le hace ganar."','"Haz que cada cliente se vaya sintiendo mejor que cuando llegó."','"La honestidad no cuesta ventas. La deshonestidad sí las cobra."','"Servir es un acto sagrado. Trátalo como tal."','"La calma es contagiosa. Contagia la tuya al cliente."','"Primero construye la relación. La venta llega sola."','"Un equipo unido sirve mejor que diez estrellas solitarias."','"Promete menos. Entrega más. Sorprende siempre."'];
+
+const STORAGE_KEY='monje_checks_v2';
+let currentTab='inicio';
+let currentTopicId=null;
+
+function getChecks(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch{return{};}}
+function saveChecks(c){localStorage.setItem(STORAGE_KEY,JSON.stringify(c));}
+function getTopicCheckCount(id){const c=getChecks();const t=TOPICS.find(x=>x.id===id);if(!t)return 0;return t.principios.filter((_,i)=>c[id+'_'+i]).length;}
+function getTotalChecked(){return Object.values(getChecks()).filter(Boolean).length;}
+function getTotalItems(){return TOPICS.reduce((s,t)=>s+t.principios.length,0);}
+
+function updateClock(){
+  const now=new Date();
+  const opts={timeZone:'America/Bogota'};
+  const h=now.toLocaleString('es-CO',{...opts,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  const d=now.toLocaleString('es-CO',{...opts,weekday:'short',day:'numeric',month:'short'});
+  document.getElementById('clock-time').textContent=h;
+  document.getElementById('clock-date').textContent=d.charAt(0).toUpperCase()+d.slice(1);
+}
+setInterval(updateClock,1000);updateClock();
+
+function renderCard(t){
+  const done=getTopicCheckCount(t.id);const total=t.principios.length;const pct=Math.round((done/total)*100);
+  return`<div class="topic-card" onclick="openDetail(${t.id})"><span class="card-emoji">${t.emoji}</span><div class="card-title">${t.titulo}</div><div class="card-page">Pág.${t.page} · ${done}/${total}✓</div>${pct>0?`<div style="margin-top:6px;background:#2a2a18;border-radius:4px;height:3px;overflow:hidden"><div style="width:${pct}%;height:100%;background:var(--gold3)"></div></div>`:''}</div>`;
+}
+
+function renderHomeCards(){
+  document.getElementById('home-cards').innerHTML=TOPICS.slice(0,8).map(renderCard).join('');
+  updateProgress();
+}
+
+function renderAllCards(){
+  document.getElementById('all-cards').innerHTML=TOPICS.map(renderCard).join('');
+}
+
+function openDetail(id){
+  const t=TOPICS.find(x=>x.id===id);if(!t)return;
+  currentTopicId=id;
+  const checks=getChecks();
+  const pl=t.principios.map((p,i)=>{
+    const k=id+'_'+i;const ch=checks[k]?'checked':'';
+    return`<div class="checklist-item ${ch}" onclick="toggleCheck(${id},${i})"><div class="check-box"><span class="check-mark">✓</span></div><div class="check-text">${p}</div></div>`;
+  }).join('');
+  document.getElementById('principio-detail').innerHTML=`
+    <div class="detail-header">
+      <div class="back-btn" onclick="closeDetail()">←</div>
+      <div><div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:1rem;">${t.titulo}</div><div style="font-size:.7rem;color:var(--muted);">Principio ${t.id} de ${TOPICS.length} · Pág. ${t.page}</div></div>
+    </div>
+    <span class="detail-emoji">${t.emoji}</span>
+    <div class="detail-card"><h2>${t.titulo}</h2><div class="detail-page">📖 Página ${t.page} — ¿Cómo atendería un monje al cliente?</div><div class="detail-content">${t.contenido}</div></div>
+    <div class="detail-card"><div class="section-title" style="margin-bottom:14px;">✦ Principios a practicar hoy</div>${pl}</div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      ${t.id>1?`<button class="nav-btn" onclick="openDetail(${t.id-1})">← Anterior</button>`:''}
+      ${t.id<TOPICS.length?`<button class="nav-btn" onclick="openDetail(${t.id+1})">Siguiente →</button>`:''}
+    </div>`;
+  document.getElementById('principios-list').classList.add('hidden');
+  document.getElementById('principio-detail').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function closeDetail(){
+  document.getElementById('principio-detail').classList.remove('active');
+  document.getElementById('principios-list').classList.remove('hidden');
+  renderAllCards();currentTopicId=null;
+}
+
+function toggleCheck(tid,i){
+  const c=getChecks();const k=tid+'_'+i;c[k]=!c[k];saveChecks(c);
+  openDetail(tid);updateProgress();renderChecklist();updateAboutStats();
+}
+
+function renderChecklist(){
+  const checks=getChecks();
+  let html='';
+  TOPICS.forEach(t=>{
+    html+=`<div style="margin-bottom:20px;"><div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:.9rem;margin-bottom:8px;padding:10px 14px;background:var(--card);border-radius:var(--radius);cursor:pointer;border:1px solid #2a2a18;" onclick="switchTab('principios');setTimeout(()=>openDetail(${t.id}),50);">${t.emoji} ${t.titulo} <span style="color:var(--muted);font-size:.72rem;float:right;">${getTopicCheckCount(t.id)}/${t.principios.length}</span></div><div class="detail-card" style="margin-bottom:0;padding:12px 16px;">${t.principios.map((p,i)=>{const k=t.id+'_'+i;const ch=checks[k]?'checked':'';return`<div class="checklist-item ${ch}" onclick="toggleCheck(${t.id},${i})"><div class="check-box"><span class="check-mark">✓</span></div><div class="check-text">${p}</div></div>`;}).join('')}</div></div>`;
+  });
+  document.getElementById('checklist-container').innerHTML=html;updateProgress();
+}
+
+function updateProgress(){
+  const done=getTotalChecked();const total=getTotalItems();const pct=total>0?Math.round((done/total)*100):0;
+  ['home-progress','checklist-progress'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.width=pct+'%';});
+  ['home-progress-label','checklist-label'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=`${done} de ${total} verificados (${pct}%)`;});
+}
+
+function updateAboutStats(){const el=document.getElementById('stat-leidos');if(el)el.textContent=getTotalChecked();}
+
+function switchTab(tab){
+  currentTab=tab;
+  ['inicio','principios','checklist','acerca','search'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
+  document.getElementById('tab-'+tab).classList.remove('hidden');
+  document.querySelectorAll('.nav-tab').forEach(el=>el.classList.remove('active'));
+  const ne=document.querySelector('.nav-tab[data-tab="'+tab+'"]');if(ne)ne.classList.add('active');
+  document.querySelectorAll('.bnav-item').forEach(el=>el.classList.remove('active'));
+  const be=document.querySelector('.bnav-item[data-tab="'+tab+'"]');if(be)be.classList.add('active');
+  if(tab==='principios')renderAllCards();
+  if(tab==='checklist')renderChecklist();
+  if(tab==='acerca')updateAboutStats();
+  if(tab==='inicio')renderHomeCards();
+  if(tab==='principios'&&currentTopicId)closeDetail();
+}
+
+document.querySelectorAll('.nav-tab').forEach(el=>el.addEventListener('click',()=>switchTab(el.dataset.tab)));
+document.querySelectorAll('.bnav-item').forEach(el=>el.addEventListener('click',()=>switchTab(el.dataset.tab)));
+
+document.getElementById('searchInput').addEventListener('input',function(){
+  const q=this.value.trim().toLowerCase();
+  if(!q){if(currentTab==='search')switchTab('inicio');return;}
+  ['inicio','principios','checklist','acerca'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
+  document.getElementById('tab-search').classList.remove('hidden');
+  const results=TOPICS.filter(t=>t.titulo.toLowerCase().includes(q)||t.contenido.toLowerCase().includes(q)||t.principios.some(p=>p.toLowerCase().includes(q)));
+  const container=document.getElementById('search-results');
+  if(!results.length){container.innerHTML='<div class="no-results">🔍 No se encontraron principios con ese término.</div>';}
+  else{container.innerHTML=results.map(t=>`<div class="search-result-item" onclick="switchTab('principios');setTimeout(()=>openDetail(${t.id}),50);"><span class="sr-emoji">${t.emoji}</span><div><div class="sr-title">${t.titulo}</div><div class="sr-page">Pág. ${t.page} · Principio ${t.id}</div></div></div>`).join('');}
+});
+
+(function(){
+  const today=new Date().toLocaleDateString('es-CO',{timeZone:'America/Bogota'});
+  const idx=today.split('/').reduce((a,b)=>a+parseInt(b),0)%MANTRAS.length;
+  document.getElementById('daily-mantra-text').textContent=MANTRAS[idx];
+})();
+
+renderHomeCards();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
